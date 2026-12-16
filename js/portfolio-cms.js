@@ -424,14 +424,80 @@
     const sys = config.systemSettings || {};
     const footerEl = document.getElementById("portfolioFooter");
     if (!footerEl) return;
+    const waNum = String(sys.whatsapp || sys.phone || "639569344631").replace(/\D+/g, "");
+    const spiel = sys.contactSpiel || "Modernizing your business model? Tech-related issues? Let's connect!";
+    const subtext = sys.contactSubtext || "Available for full-stack software development, workflow automation, API integrations, and IT operations support.";
+
+    const cards = [
+      waNum ? `
+        <a class="contact-card" href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener noreferrer">
+          <div class="contact-card-top">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.31.38-.44.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+            </span>
+            <span class="contact-card-label">WhatsApp &amp; Call</span>
+          </div>
+          <div class="contact-card-title">${esc(sys.phone || "+63 956 934 4631")}</div>
+          <div class="contact-card-sub">Chat on WhatsApp or call directly for quick inquiries.</div>
+          <span class="contact-card-cta">Message on WhatsApp &#8599;</span>
+        </a>
+      ` : "",
+      sys.email ? `
+        <a class="contact-card" href="mailto:${esc(sys.email)}">
+          <div class="contact-card-top">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <span class="contact-card-label">Email</span>
+          </div>
+          <div class="contact-card-title">${esc(sys.email)}</div>
+          <div class="contact-card-sub">Project proposals, freelance builds, and roles.</div>
+          <span class="contact-card-cta">Send Email &#8599;</span>
+        </a>
+      ` : "",
+      sys.linkedin ? `
+        <a class="contact-card" href="${esc(safeUrl(sys.linkedin))}" target="_blank" rel="noopener noreferrer">
+          <div class="contact-card-top">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </span>
+            <span class="contact-card-label">LinkedIn</span>
+          </div>
+          <div class="contact-card-title">in/johnbricksireneo</div>
+          <div class="contact-card-sub">Work history, endorsements, and network.</div>
+          <span class="contact-card-cta">Connect &#8599;</span>
+        </a>
+      ` : "",
+      sys.github ? `
+        <a class="contact-card" href="${esc(safeUrl(sys.github))}" target="_blank" rel="noopener noreferrer">
+          <div class="contact-card-top">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            </span>
+            <span class="contact-card-label">GitHub</span>
+          </div>
+          <div class="contact-card-title">github.com/JohnyBricky</div>
+          <div class="contact-card-sub">Source repositories, demos, and tooling.</div>
+          <span class="contact-card-cta">View Profile &#8599;</span>
+        </a>
+      ` : ""
+    ].filter(Boolean).join("");
+
     footerEl.innerHTML = `
-      <div class="container footer-inner">
-        <div><strong>${esc(sys.brandName || "")}</strong> &middot; ${esc(sys.location || "")}</div>
-        <div class="footer-links">
-          ${sys.phone ? `<a href="tel:${esc(sys.phone.replace(/\s+/g, ""))}">${esc(sys.phone)}</a>` : ""}
-          ${sys.email ? `<a href="mailto:${esc(sys.email)}">${esc(sys.email)}</a>` : ""}
-          ${sys.linkedin ? `<a href="${esc(safeUrl(sys.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>` : ""}
-          ${sys.github ? `<a href="${esc(safeUrl(sys.github))}" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>` : ""}
+      <div class="container">
+        <div>
+          <span class="section-num">04 / GET IN TOUCH</span>
+          <h2>${esc(spiel)}</h2>
+          <p class="contact-lead">${esc(subtext)}</p>
+        </div>
+        <div class="contact-grid">${cards}</div>
+        <div class="footer-inner">
+          <div><strong>${esc(sys.brandName || "")}</strong> &middot; ${esc(sys.location || "")}</div>
+          <div class="footer-links">
+            ${sys.phone ? `<a href="tel:${esc(sys.phone.replace(/\s+/g, ""))}">Call ${esc(sys.phone)}</a>` : ""}
+            ${waNum ? `<a href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener noreferrer">WhatsApp &#8599;</a>` : ""}
+            ${sys.email ? `<a href="mailto:${esc(sys.email)}">Email</a>` : ""}
+          </div>
         </div>
       </div>
     `;

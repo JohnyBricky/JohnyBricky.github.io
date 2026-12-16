@@ -337,9 +337,27 @@
     .panel .sub-meta { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); margin-bottom: 8px; display: block; }
     .panel p { margin: 0; color: var(--ink-muted); font-size: 0.88rem; }
 
-    /* Footer */
-    footer { padding: 36px 0 56px; color: var(--ink-muted); font-size: 0.88rem; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    /* Footer & Contact Cards */
+    footer { padding: 48px 0 56px; color: var(--ink-muted); font-size: 0.88rem; }
+    .contact-lead { max-width: 620px; color: var(--ink-muted); font-size: 0.95rem; margin: 8px 0 24px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease; color: var(--ink);
+    }
+    .contact-card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+    .contact-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .contact-icon {
+      width: 38px; height: 38px; border-radius: 6px; display: inline-flex;
+      align-items: center; justify-content: center; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--accent); flex-shrink: 0;
+    }
+    .contact-card-label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
+    .contact-card-title { font-size: 0.96rem; font-weight: 700; color: var(--ink); word-break: break-word; }
+    .contact-card-sub { font-size: 0.8rem; color: var(--ink-muted); }
+    .contact-card-cta { font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--accent); margin-top: auto; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--border); }
     .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 
     /* Lightbox */
@@ -409,7 +427,7 @@
     }
 
     @media (max-width: 820px) {
-      .hero-grid, .project-grid, .project-grid.cols-3-grid, .cols-3, .cols-2, .cols-4 {
+      .hero-grid, .project-grid, .project-grid.cols-3-grid, .cols-3, .cols-2, .cols-4, .contact-grid {
         grid-template-columns: 1fr;
       }
       .card.featured { grid-column: span 1; }
@@ -481,6 +499,9 @@
         location: "Philippines",
         email: "johnbricksireneo@gmail.com",
         phone: "+63 956 934 4631",
+        whatsapp: "639569344631",
+        contactSpiel: "Modernizing your business model? Tech-related issues? Let's connect!",
+        contactSubtext: "Available for full-stack software development, workflow automation, API integrations, and IT operations support.",
         linkedin: "https://www.linkedin.com/in/johnbricksireneo",
         github: "https://github.com/JohnyBricky",
         features: { enableFilterBar: true, enableLightbox: true, enableShortcut: true },
