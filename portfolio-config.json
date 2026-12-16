@@ -228,15 +228,51 @@
         "items": [
           {
             "title": "Languages & Web",
-            "body": "JavaScript (Node.js), Python, PHP, Java, C#, C++, Dart, HTML5, CSS3, Bootstrap, Kendo UI, AwareIM"
+            "skills": [
+              { "name": "JavaScript", "icon": "javascript" },
+              { "name": "Node.js", "icon": "nodedotjs" },
+              { "name": "Python", "icon": "python" },
+              { "name": "PHP", "icon": "php" },
+              { "name": "Java", "icon": "java" },
+              { "name": "C#", "icon": "csharp" },
+              { "name": "C++", "icon": "cplusplus" },
+              { "name": "Dart", "icon": "dart" },
+              { "name": "HTML5", "icon": "html5" },
+              { "name": "CSS3", "icon": "css3" },
+              { "name": "Bootstrap", "icon": "bootstrap" },
+              { "name": "Kendo UI", "icon": "ui" },
+              { "name": "AwareIM", "icon": "ui" }
+            ]
           },
           {
             "title": "APIs, Databases & Mobile",
-            "body": "REST APIs, Postman, Faucet API, MySQL, SQLite, Microsoft Access, Flutter, Android Studio, Unity"
+            "skills": [
+              { "name": "REST APIs", "icon": "api" },
+              { "name": "Postman", "icon": "postman" },
+              { "name": "Faucet API", "icon": "api" },
+              { "name": "MySQL", "icon": "mysql" },
+              { "name": "SQLite", "icon": "sqlite" },
+              { "name": "MS Access", "icon": "db" },
+              { "name": "Flutter", "icon": "flutter" },
+              { "name": "Android Studio", "icon": "androidstudio" },
+              { "name": "Unity", "icon": "unity" }
+            ]
           },
           {
             "title": "IT Ops, Identity & AI Dev Tools",
-            "body": "Microsoft Entra ID (SSO, Provisioning), Microsoft 365, Windows Server, Uptime Kuma, TCP/IP, DNS/DHCP, Git/GitHub, AI Dev Tools (Claude, ChatGPT, Antigravity)"
+            "skills": [
+              { "name": "Microsoft Entra ID", "icon": "shield" },
+              { "name": "Microsoft 365", "icon": "ms" },
+              { "name": "Windows Server", "icon": "server" },
+              { "name": "Uptime Kuma", "icon": "uptimekuma" },
+              { "name": "TCP/IP", "icon": "network" },
+              { "name": "DNS / DHCP", "icon": "network" },
+              { "name": "Git", "icon": "git" },
+              { "name": "GitHub", "icon": "github" },
+              { "name": "Claude", "icon": "anthropic" },
+              { "name": "ChatGPT", "icon": "openai" },
+              { "name": "Antigravity", "icon": "spark" }
+            ]
           }
         ]
       }

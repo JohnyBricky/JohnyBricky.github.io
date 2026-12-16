@@ -281,6 +281,27 @@
     `;
   }
 
+  const INLINE_TECH_SVGS = {
+    api: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+    db: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>',
+    ui: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    ms: '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>',
+    server: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><circle cx="6" cy="7" r="1"/><circle cx="6" cy="17" r="1"/></svg>',
+    network: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+    java: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>',
+    csharp: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18a4 4 0 1 1 0-12"/><path d="M18 9v6M21 9v6M16.5 11h6M16.5 13h6"/></svg>',
+    openai: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3.5 8.5l17 7M20.5 8.5l-17 7"/></svg>'
+  };
+
+  function renderTechIcon(iconKey, name) {
+    if (INLINE_TECH_SVGS[iconKey]) {
+      return `<span class="stack-logo" aria-hidden="true">${INLINE_TECH_SVGS[iconKey]}</span>`;
+    }
+    return `<img class="stack-logo" src="https://cdn.simpleicons.org/${esc(iconKey)}" alt="" width="15" height="15" loading="lazy" onerror="this.style.display='none'" />`;
+  }
+
   function renderCapabilitiesSection(sec) {
     const items = (sec.data && sec.data.items) || [];
     const layout = sec.layout || "3-col";
@@ -293,12 +314,23 @@
         </div>
       </div>
       <div class="${cls}">
-        ${items.map(it => `
-          <div class="panel">
-            <h4>${esc(it.title)}</h4>
-            <p>${esc(it.body)}</p>
-          </div>
-        `).join("")}
+        ${items.map(it => {
+          const skills = Array.isArray(it.skills) ? it.skills : null;
+          const contentHtml = skills
+            ? `<div class="stack-list">${skills.map(sk => `
+                <span class="stack-item">
+                  ${renderTechIcon(sk.icon || "ui", sk.name)}
+                  <span>${esc(sk.name)}</span>
+                </span>
+              `).join("")}</div>`
+            : `<p>${esc(it.body || "")}</p>`;
+          return `
+            <div class="panel">
+              <h4>${esc(it.title)}</h4>
+              ${contentHtml}
+            </div>
+          `;
+        }).join("")}
       </div>
     `;
   }
